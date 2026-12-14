@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мечеть деревни Карабаево</title>
+
+    <style>
+        /* Би сми ЛЛяхи!!!!Все стили изолированы внутри .masjid-site */
+        .masjid-site {
+            --bg: #f8f6f1;
+            --surface: #ffffff;
+            --text: #2d3436;
+            --text-muted: #6b7280;
+            --green: #2d6a4f;
+            --green-light: #d8f3dc;
+            --sand: #e9dcc9;
+            --border: #e5e1d8;
+            --accent: #b08d57;
+
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .masjid-site *,
+        .masjid-site *::before,
+        .masjid-site *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        .masjid-site a { color: var(--green); text-decoration: none; }
+        .masjid-site a:hover { text-decoration: underline; }
+
+        /* Шапка */
+        .masjid-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+        .masjid-header__inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .masjid-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--green);
+        }
+        .masjid-logo__icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--green-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green);
+            font-size: 22px;
+        }
+        .masjid-nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+        .masjid-nav a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .masjid-nav a:hover { color: var(--green); text-decoration: none; }
+
+        /* Hero */
+        .masjid-hero {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 64px 24px 48px;
+            text-align: center;
+            position: relative;
+        }
+        .masjid-hero::before {
+            content: '';
+            position: absolute;
+            inset: 20px 24px 0;
+            background: radial-gradient(circle at 50% 0%, var(--green-light) 0%, transparent 70%);
+            z-index: -1;
+            border-radius: 24px;
+        }
+        .masjid-hero__title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--green);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        .masjid-hero__subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 28px;
+        }
+        .masjid-hero__info {
+            display: inline-flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: var(--surface);
+            padding: 16px 28px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+        .masjid-hero__info span { color: var(--text-muted); }
+        .masjid-hero__info strong { color: var(--text); }
+
+        /* Секции */
+        .masjid-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        .masjid-section__head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+        .masjid-section__head h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--green);
+            font-weight: 700;
+        }
+        .masjid-section__head::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* Новости */
+        .masjid-news {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .masjid-news__card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .masjid-news__card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px -10px rgba(45, 106, 79, 0.15);
+        }
+        .masjid-news__date {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .masjid-news__title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+            line-height: 1.35;
+        }
+        .masjid-news__text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* Хадисы */
+        .masjid-hadiths {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .masjid-hadith {
+            background: linear-gradient(135deg, var(--surface) 0%, #fbf9f4 100%);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--green);
+            border-radius: 12px;
+            padding: 28px 24px;
+            position: relative;
+        }
+        .masjid-hadith::before {
+            content: '❝';
+            position: absolute;
+            top: 8px;
+            right: 18px;
+            font-size: 3rem;
+            color: var(--green-light);
+            line-height: 1;
+            font-family: Georgia, serif;
+        }
+        .masjid-hadith__text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05rem;
+            color: var(--text);
+            font-style: italic;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .masjid-hadith__source {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-style: normal;
+        }
+
+        /* Информация / расписание */
+        .masjid-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .masjid-info {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+        .masjid-info__icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        .masjid-info__label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .masjid-info__value {
+            font-weight: 600;
+            color: var(--green);
+            font-size: 1.05rem;
+        }
+
+        /* Часы */
+        .masjid-clock-widget {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .masjid-clock__title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .masjid-clock__time {
+            font-family: 'Inter', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--green);
+            letter-spacing: 2px;
+        }
+
+        /* --- БЛОК PDF-СБОРНИКОВ --- */
+/* --- БЛОК PDF-СБОРНИКОВ --- */
+.masjid-pdf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 8px;
+}
+
+.masjid-pdf-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.masjid-pdf-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px -10px rgba(45, 106, 79, 0.18);
+}
+
+.masjid-pdf-card__header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #fbf9f4 0%, var(--surface) 100%);
+}
+
+.masjid-pdf-card__title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 4px;
+    line-height: 1.35;
+}
+
+.masjid-pdf-card__meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+/* Новый блок вместо iframe */
+.masjid-pdf-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 0%, var(--green-light) 0%, transparent 70%),
+        #fbf9f4;
+}
+
+.masjid-pdf-card__icon {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 4px 10px rgba(45, 106, 79, 0.15));
+}
+
+.masjid-pdf-card__desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    max-width: 260px;
+}
+
+.masjid-pdf-card__footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    background: var(--surface);
+}
+
+.masjid-pdf-card__link {
+    font-weight: 600;
+    color: var(--green);
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--green-light);
+    transition: background 0.2s;
+}
+.masjid-pdf-card__link:hover {
+    background: #c7ead0;
+    text-decoration: none;
+}
+
+        /* Подвал */
+        .masjid-footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            margin-top: 48px;
+            padding: 36px 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .masjid-footer a { color: var(--green); }
+        .masjid-footer__title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--green);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        /* Адаптив */
+        @media (max-width: 640px) {
+            .masjid-header__inner { justify-content: center; }
+            .masjid-nav { justify-content: center; }
+            .masjid-hero { padding: 40px 20px 32px; }
+            .masjid-hero__info { gap: 16px; padding: 14px 20px; }
+            .masjid-section { padding: 36px 20px; }
+            .masjid-pdf-card__frame-wrapper,
+            .masjid-pdf-card__frame { min-height: 320px; }
+
+
+            .masjid-funeral__inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;}
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="masjid-site">
+
+    <!-- Шапка -->
+    <header class="masjid-header">
+        <div class="masjid-header__inner">
+            <div class="masjid-logo">
+                <div class="masjid-logo__icon">☪</div>
+                <span>Мечеть деревни Карабаево</span>
+            </div>
+            <nav class="masjid-nav">
+                <a href="#news">Новости</a>
+                <a href="#hadiths">Хадисы</a>
+                <a href="#collections">Сборники</a>
+                <a href="#info">Расписание</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="masjid-hero">
+        <h1 class="masjid-hero__title">Ас саляму 'алейкум братья и сестры!</h1>
+        <p class="masjid-hero__subtitle">
+            Место духовного света, молитвы и единства мусульманской общины д.Карабаево.</p>
+        <div class="masjid-hero__info">
+            <span>📍 <strong>Апастовский р-н,д.Карабаево.</strong></span>
+            <span>🕐 <strong>Пять ежедневных намазов</strong></span>
+        </div>
+    </section>
+
+    <!-- Расписание / информация -->
+    <section class="masjid-section" id="info">
+        <div class="masjid-section__head">
+            <h2>Расписание и информация</h2>
+        </div>
+        <div class="masjid-info-grid">
+
+            <div class="masjid-clock-widget">
+                <div class="masjid-clock__title">Текущее время</div>
+                <div id="clock" class="masjid-clock__time">00:00:00</div>
+            </div>
+
+            <div class="masjid-info">
+                <div class="masjid-info__icon">🌙</div>
+                <div class="masjid-info__label">Фаджр</div>
+                <div class="masjid-info__value" id="fajr">05:30</div>
+            </div>
+
+            <div class="masjid-info">
+                <div class="masjid-info__icon">☀️</div>
+                <div class="masjid-info__label">Зухр</div>
+                <div class="masjid-info__value" id="dhuhr">13:00</div>
+            </div>
+
+            <div class="masjid-info">
+                <div class="masjid-info__icon">🌤</div>
+                <div class="masjid-info__label">Аср</div>
+                <div class="masjid-info__value" id="asr">16:15</div>
+            </div>
+
+            <div class="masjid-info">
+                <div class="masjid-info__icon">🌅</div>
+                <div class="masjid-info__label">Магриб</div>
+                <div class="masjid-info__value" id="maghrib">18:30</div>
+            </div>
+
+            <div class="masjid-info">
+                <div class="masjid-info__icon">🌌</div>
+                <div class="masjid-info__label">Иша</div>
+                <div class="masjid-info__value" id="isha">20:00</div>
+            </div>
+
+            <div class="masjid-info">
+                <div class="masjid-info__icon">🕌</div>
+                <div class="masjid-info__label">Джума</div>
+                <div class="masjid-info__value">13:00</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Хадисы -->
+    <section class="masjid-section" id="hadiths">
+        <div class="masjid-section__head">
+            <h2>Хадисы</h2>
+        </div>
+        <div class="masjid-hadiths">
+
+            <blockquote class="masjid-hadith">
+                <p class="masjid-hadith__text">
+                    «Лучший из вас тот, кто лучше всех относится к своей семье».
+                </p>
+                <cite class="masjid-hadith__source">— Пророк Мухаммад ﷺ (ат-Тирмизи)</cite>
+            </blockquote>
+
+            <blockquote class="masjid-hadith">
+                <p class="masjid-hadith__text">
+                    «Не уверует никто из вас по-настоящему, пока не пожелает брату своему того же,
+                    чего желает себе».
+                </p>
+                <cite class="masjid-hadith__source">— Пророк Мухаммад ﷺ (аль-Бухари, Муслим)</cite>
+            </blockquote>
+
+            <blockquote class="masjid-hadith">
+                <p class="masjid-hadith__text">
+                    «Тот, кто не проявляет милосердия, не будет помилован».
+                </p>
+                <cite class="masjid-hadith__source">— Пророк Мухаммад ﷺ (аль-Бухари)</cite>
+            </blockquote>
+
+        </div>
+    </section>
+
+<section class="masjid-section" id="collections">
+    <div class="masjid-section__head">
+        <h2>Сборники хадисов</h2>
+    </div>
+
+    <div class="masjid-pdf-grid">
+
+        <!-- Сборник 1 -->
+        <article class="masjid-pdf-card">
+            <div class="masjid-pdf-card__header">
+                <div class="masjid-pdf-card__title">Мухтасар Сахих аль-Бухари. Том I</div>
+                <div class="masjid-pdf-card__meta">Краткое изложение достоверного сборника аль-Бухари · 2013</div>
+            </div>
+            <div class="masjid-pdf-card__body">
+                <div class="masjid-pdf-card__icon">📘</div>
+                <p class="masjid-pdf-card__desc">
+                    Сборник достоверных хадисов имама аль-Бухари в кратком изложении.
+                </p>
+            </div>
+            <div class="masjid-pdf-card__footer">
+                <span>PDF · I том</span>
+                <a class="masjid-pdf-card__link"
+                   href="/pdf/mukhtasar-sakhikh-al-bukhari-i-tom-rus.pdf"
+                   target="_blank" rel="noopener">Открыть ↗</a>
+            </div>
+        </article>
+
+        <!-- Сборник 2 -->
+        <article class="masjid-pdf-card">
+            <div class="masjid-pdf-card__header">
+                <div class="masjid-pdf-card__title">Сахих Муслим. Том 1</div>
+                <div class="masjid-pdf-card__meta">Один из самых авторитетных сборников хадисов</div>
+            </div>
+            <div class="masjid-pdf-card__body">
+                <div class="masjid-pdf-card__icon">📗</div>
+                <p class="masjid-pdf-card__desc">
+                    Первый том сборника хадисов имама Муслима.
+                </p>
+            </div>
+            <div class="masjid-pdf-card__footer">
+                <span>PDF · I том</span>
+                <a class="masjid-pdf-card__link"
+                   href="/pdf/muslim_1.pdf"
+                   target="_blank" rel="noopener">Открыть ↗</a>
+            </div>
+        </article>
+
+        <!-- Сборник 3 -->
+        <article class="masjid-pdf-card">
+            <div class="masjid-pdf-card__header">
+                <div class="masjid-pdf-card__title">Сахих Муслим. Том 2</div>
+                <div class="masjid-pdf-card__meta">Продолжение достоверного сборника хадисов</div>
+            </div>
+            <div class="masjid-pdf-card__body">
+                <div class="masjid-pdf-card__icon">📙</div>
+                <p class="masjid-pdf-card__desc">
+                    Второй том сборника хадисов имама Муслима.
+                </p>
+            </div>
+            <div class="masjid-pdf-card__footer">
+                <span>PDF · II том</span>
+                <a class="masjid-pdf-card__link"
+                   href="/pdf/muslim_2.pdf"
+                   target="_blank" rel="noopener">Открыть ↗</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+
+    <!-- Новости -->
+    <section class="masjid-section" id="news">
+        <div class="masjid-section__head">
+            <h2>Новости мечети</h2>
+        </div>
+        <div class="masjid-news">
+
+            <article class="masjid-news__card">
+                <div class="masjid-news__date">15 ноября 2026</div>
+                <h3 class="masjid-news__title">Пятничная проповедь: о терпении и благодарности</h3>
+                <p class="masjid-news__text">
+                    В эту пятницу имам обратился к прихожанам с проповедью о важности сабра (терпения)
+                    и шукр (благодарности) в повседневной жизни.
+                </p>
+            </article>
+
+            <article class="masjid-news__card">
+                <div class="masjid-news__date">8 ноября 2026</div>
+                <h3 class="masjid-news__title">Начало курсов по чтению Корана для детей</h3>
+                <p class="masjid-news__text">
+                    При мечети открылись бесплатные курсы по изучению арабского алфавита и чтению Корана.
+                    Занятия проходят по воскресеньям с 10:00.
+                </p>
+            </article>
+
+            <article class="masjid-news__card">
+                <div class="masjid-news__date">1 ноября 2026</div>
+                <h3 class="masjid-news__title">Благотворительная акция для нуждающихся</h3>
+                <p class="masjid-news__text">
+                    Община мечети организовала сбор продуктов и одежды для семей, оказавшихся в трудной
+                    жизненной ситуации. Благодарим всех, кто принял участие.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+
+
+
+    <!-- Подвал / Контакты -->
+    <footer class="masjid-footer" id="contacts">
+        <div class="masjid-footer__title">Мечеть д.Карабаево</div>
+        <p>📍 Апастовский р-н,д.Карабаево</p>
+        <p>📞 +7 777 777 77 77</p>
+        <p>✉️ <a href="mailto:info@example.ru">info@example.ru</a></p>
+        <p style="margin-top:16px; font-size:0.8rem; color:#9ca3af;">
+            © 2027 Мечеть на д.Карабаево. Все права защищены.
+        </p>
+    </footer>
+
+</div>
+
+<!-- adhan: расчёт времени намаза в браузере (локальный файл) -->
+<script src="js/adhan.umd.min.js"></script>
+<!-- расчёт намаза -->
+<script src="js/prayer-times.js"></script>
+<!-- часы -->
+<script src="js/clock.js"></script>
+
+<script>
+// Би сми Лляхи!Динамическая подгрузка новостей и хадисов из API.
+// Если сервер не запущен или API недоступен — остаётся статическая версия из HTML.
+(async function () {
+    function renderNews(items) {
+        const c = document.querySelector('.masjid-news');
+        if (!c) return;
+        c.innerHTML = '';
+        for (const n of items) {
+            const card = document.createElement('article');
+            card.className = 'masjid-news__card';
+
+            const date = document.createElement('div');
+            date.className = 'masjid-news__date';
+            date.textContent = n.date || '';
+
+            const title = document.createElement('h3');
+            title.className = 'masjid-news__title';
+            title.textContent = n.title || '';
+
+            const text = document.createElement('p');
+            text.className = 'masjid-news__text';
+            text.textContent = n.text || '';
+
+            card.append(date, title, text);
+            c.append(card);
+        }
+    }
+
+    function renderHadiths(items) {
+        const c = document.querySelector('.masjid-hadiths');
+        if (!c) return;
+        c.innerHTML = '';
+        for (const h of items) {
+            const bq = document.createElement('blockquote');
+            bq.className = 'masjid-hadith';
+
+            const p = document.createElement('p');
+            p.className = 'masjid-hadith__text';
+            p.textContent = '«' + (h.text || '') + '»';
+
+            const cite = document.createElement('cite');
+            cite.className = 'masjid-hadith__source';
+            cite.textContent = '— ' + (h.source || '');
+
+            bq.append(p, cite);
+            c.append(bq);
+        }
+    }
+
+    try {
+        const res = await fetch('/api/news', { cache: 'no-store' });
+        if (res.ok) {
+            const items = await res.json();
+            if (Array.isArray(items) && items.length) renderNews(items);
+        }
+    } catch (e) { console.warn('Новости: ', e); }
+
+    try {
+        const res = await fetch('/api/hadiths', { cache: 'no-store' });
+        if (res.ok) {
+            const items = await res.json();
+            if (Array.isArray(items) && items.length) renderHadiths(items);
+        }
+    } catch (e) { console.warn('Хадисы: ', e); }
+})();
+</script>
+
+
+
+</body>
+</html>
